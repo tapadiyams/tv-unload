@@ -64,6 +64,7 @@ class Safety:
 
 
 class GuideConstants:
+    PICK_PROMPT = "Type one or more numbers, such as 4 16 18 (Enter for none):"
     REPORT = "tv-report.txt"
     APK = "launcher/build/tv-unload.apk"
     HOME = "tv.unload.home/.HomeActivity"

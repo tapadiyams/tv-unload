@@ -44,8 +44,8 @@ will change and asks first. Pressing Enter means no. The scan is saved in `tv-re
 | Option | What it does | Changes the TV? |
 | --- | --- | --- |
 | 1. Scan | Lists known extras, on or off, and saves all app names | No |
-| 2. Ads and trackers | Turns off promo messages, promo rows, shop demos and log reports | After a yes |
-| 3. Choose apps | Turns off the apps you pick. They are hidden, not deleted | After a yes |
+| 2. Ads and trackers | Turns off promos, shop demos and log reports | After a yes |
+| 3. Choose apps | Turns off apps you pick, such as `4 16 18`. Nothing is deleted | After a yes |
 | 4. Home screen | Swaps the Google TV home for a plain grid of your apps | After a yes |
 | 5. Check | Finds what a TV update switched back on. Use 2 or 3 to redo it | No |
 | 6. Undo | Puts back everything TV Unload changed | After a yes |

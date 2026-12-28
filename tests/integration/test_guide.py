@@ -46,6 +46,18 @@ class GuideTest(unittest.TestCase):
         self.answer("y", "3", "1", "y", "7")
         self.assertEqual(self.tv()["disabled"], ["com.user.off", NETFLIX])
 
+    def test_several_apps_are_chosen_at_once(self):
+        youtube = "com.google.android.youtube.tv"
+        for answer in ("1 2", "1, 2", "1,2"):
+            self.set_tv(installed=[STOCK, NETFLIX, youtube])
+            with self.subTest(answer=answer):
+                self.answer("y", "3", answer, "y", "6", "n", "7")
+                self.assertEqual(self.tv()["disabled"], ["com.user.off", NETFLIX, youtube])
+
+    def test_one_wrong_number_in_a_list_changes_nothing(self):
+        self.answer("y", "3", "1 99", "7")
+        self.assertEqual(self.tv()["disabled"], ["com.user.off"])
+
     def test_wrong_numbers_and_hostile_names_change_nothing(self):
         done = self.answer("y", "3", "0", "3", "99", "3", "a;reboot", "9", "7")
         self.assertEqual(done.returncode, 0, done.stderr)

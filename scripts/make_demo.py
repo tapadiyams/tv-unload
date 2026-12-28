@@ -15,6 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from tv_unload.config.constants import GuideConstants  # noqa: E402
 from tv_unload.guide import MENU  # noqa: E402
 from tv_unload.service import load_catalogue  # noqa: E402
 
@@ -150,7 +151,7 @@ def main():
             numbers.append(str(number))
         film.say((f"  {number}. {entry['name']}", INPUT if picked else TEXT),
                  (f" - {entry['effect']}", DIM))
-    film.type("Numbers or names to turn off, with spaces (Enter for none): ",
+    film.type(f"{GuideConstants.PICK_PROMPT} ",
               " ".join(numbers), 1900)
     film.lines.clear()
     chosen = [e["package"] for e in apps if e["name"] in PICKED]

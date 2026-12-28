@@ -37,7 +37,7 @@ What would you like to do?
      Your streaming apps stay on. Shows the list and asks first.
 
   3. Choose apps to turn off
-     Pick apps you never use, such as Hulu. They are hidden, not deleted.
+     Pick one or several apps you never use. They are hidden, not deleted.
 
   4. Use the TV Unload home screen
      Replaces the Google TV home with a plain grid of your apps, without ads.
@@ -173,8 +173,9 @@ class Guide:
                 if entry["category"] == Categories.APPS and entry["package"] in enabled]
         for number, entry in enumerate(apps, 1):
             print(f"  {number}. {entry['name']} - {entry['effect']}")
+        print("Pick several at once by putting a space between the numbers.")
         print(f"You can also type a package name from {self.report}.")
-        answer = ask("Numbers or names to turn off, with spaces (Enter for none):")
+        answer = ask(GuideConstants.PICK_PROMPT)
         extra = []
         for word in answer.replace(",", " ").split():
             if word.isdecimal():
