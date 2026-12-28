@@ -13,9 +13,9 @@ TV Unload switches off suggestion rows, viewing trackers and unwanted apps on an
 Android TV or Google TV. It can also replace the home screen with a plain grid of your
 apps. It deletes nothing, and one command puts back everything it changed.
 
-It does not work on Samsung, LG or Roku TVs. Scanning and
-turning things off have worked on a TCL Google TV. Undo and the home screen have only been
-tested on a simulated TV.
+It does not work on Samsung, LG or Roku TVs. Scanning,
+turning things off and undo have worked on a TCL Google TV. The optional home screen has not
+been built or tried on a real TV yet.
 
 ## How to run it
 

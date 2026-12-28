@@ -100,6 +100,9 @@ def _home(adb, journal, args):
 
 
 def _check(adb, journal, _args):
+    if not journal.disabled:
+        print("TV Unload has nothing turned off on this TV right now.")
+        return 0
     back = service.drifted(adb, journal)
     for package in back:
         print(f"enabled again: {package}")

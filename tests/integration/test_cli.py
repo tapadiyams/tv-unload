@@ -131,6 +131,14 @@ class CliTest(unittest.TestCase):
         self.assertEqual(done.returncode, 1)
         self.assertIn(ADS, done.stdout)
 
+    def test_check_says_when_nothing_is_turned_off(self):
+        self.run_cli("clean", "--apply")
+        self.assertIn("as you left it", self.run_cli("check").stdout)
+        self.run_cli("restore")
+        done = self.run_cli("check")
+        self.assertEqual(done.returncode, 0)
+        self.assertIn("nothing turned off", done.stdout)
+
     def test_unauthorized_and_multiple_devices_are_explained(self):
         self.set_tv(devices=[["a", "unauthorized"]])
         self.assertIn("Accept the prompt", self.run_cli("scan").stderr)
