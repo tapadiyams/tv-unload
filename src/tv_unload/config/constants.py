@@ -65,6 +65,11 @@ class Safety:
 
 class GuideConstants:
     PICK_PROMPT = "Type one or more numbers, such as 4 16 18 (Enter for none):"
+    RESTART_TIP = (
+        "Now restart the TV, or old icons may stay on the home screen:",
+        "  Settings > System > Restart, or unplug it for 30 seconds.",
+        "  Turning it off with the remote usually only puts it to sleep.",
+    )
     REPORT = "tv-report.txt"
     APK = "launcher/build/tv-unload.apk"
     HOME = "tv.unload.home/.HomeActivity"

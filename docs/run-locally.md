@@ -17,7 +17,7 @@ Follow step 1 of [How to use](../HOW-TO-USE.md).
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate && pip install -e .
-tv-unload connect TV_ADDRESS
+tv-unload connect TV_IP_ADDRESS
 tv-unload scan
 ```
 
@@ -25,15 +25,26 @@ On Windows, activate with `.venv\Scripts\activate`.
 
 ## Build and use the launcher (optional)
 
-Needs macOS, Linux or WSL.
+Needs macOS, Linux or WSL. On a Mac with Homebrew, install the tools once. The last command
+shows Google's licence terms and asks you to accept them:
 
 ```bash
-export ANDROID_HOME="$HOME/Library/Android/sdk"   # Linux: $HOME/Android/Sdk
-./launcher/build.sh
-tv-unload install launcher/build/tv-unload.apk
-tv-unload home tv.unload.home/.HomeActivity          # preview
-tv-unload home tv.unload.home/.HomeActivity --apply
+brew install openjdk@17 && brew install --cask android-commandlinetools
+export ANDROID_HOME="$(brew --prefix)/share/android-commandlinetools"
+export JAVA_HOME="$(brew --prefix openjdk@17)" PATH="$(brew --prefix openjdk@17)/bin:$PATH"
+sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0"
 ```
+
+With Android Studio, install the same two parts in its SDK Manager instead, and set
+`ANDROID_HOME` to `$HOME/Library/Android/sdk` (Linux: `$HOME/Android/Sdk`). Then build:
+
+```bash
+./launcher/build.sh
+```
+
+Start `./start.command` and choose 4. Say yes to installing, but **no** to making it the home
+screen. Open TV Unload from your apps and try it first. When it works, choose 4 again and say
+yes to both. To go back, choose 6.
 
 Hold OK on an app to move or hide it. Hold OK on TV settings to change colours.
 HDMI inputs are not shown; use the Input button on the remote.

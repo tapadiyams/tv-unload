@@ -106,9 +106,9 @@ class Guide:
             self.adb.serial = None
             try:
                 if agreed("Does the TV offer a 6-digit pairing code?"):
-                    self.adb.pair(ask("Address and port beside the code:"), ask("Code:"))
+                    self.adb.pair(ask("IP address and port beside the code:"), ask("Code:"))
                     print("Paired. Now use the port on the main Wireless debugging page.")
-                self.adb.serial = self.adb.connect(ask("TV address:"))
+                self.adb.serial = self.adb.connect(ask("TV IP address:"))
                 ask("If the TV shows a prompt, choose Allow. Then press Enter.")
                 self.adb.select_device()
                 print(f"Connected to {self.adb.serial}")
@@ -157,12 +157,20 @@ class Guide:
         if not agreed("Go ahead?"):
             print("Nothing was changed.")
             return
+        changed = False
         for package in chosen:
             try:
                 service.disable(self.adb, self.journal, package)
+                changed = True
                 print(f"  off: {package}")
             except AdbError as error:
                 print(f"  failed: {package}: {error}")
+        if changed:
+            self._restart_tip()
+
+    @staticmethod
+    def _restart_tip():
+        print("\n" + "\n".join(GuideConstants.RESTART_TIP))
 
     def _ads(self):
         self._turn_off(Categories.DEFAULT)
@@ -206,4 +214,7 @@ class Guide:
 
     def _restore(self):
         if agreed("Undo everything TV Unload changed on this TV?"):
+            had_changes = bool(self.journal.disabled or self.journal.previous_home)
             cli.COMMANDS["restore"](self.adb, self.journal, None)
+            if had_changes:
+                self._restart_tip()

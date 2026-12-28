@@ -33,6 +33,10 @@ single commands are in [How to use](HOW-TO-USE.md).
 
 Streaming apps stay on unless you choose them.
 
+**Restart the TV after turning things off or undoing.** Go to Settings > System > Restart, or
+unplug it for 30 seconds. Turning it off with the remote usually only puts it to sleep, and old
+app icons may stay on the home screen until a real restart.
+
 ## Guides
 
 | Guide | What is in it |

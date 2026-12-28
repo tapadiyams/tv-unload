@@ -19,7 +19,7 @@ This only works if it runs Android TV or Google TV. Some TCLs run Roku or Fire T
 
 If it is not there, try Settings > System > About > Status. Menu names vary between models.
 
-Type that number when the guide asks for "TV address". Normal USB debugging needs no port.
+Type that number when the guide asks for "TV IP address". Normal USB debugging needs no port.
 For Wireless debugging, use the address and port shown in Settings > System >
 Developer options > Wireless debugging.
 
@@ -51,7 +51,13 @@ will change and asks first. Pressing Enter means no. The scan is saved in `tv-re
 | 6. Undo | Puts back everything TV Unload changed | After a yes |
 | 7. Quit | Closes the guide. Your changes stay | No |
 
-After option 2 or 3, restart the TV and check the remote, sound, Wi-Fi and HDMI.
+**Restart the TV after turning things off or undoing.** Go to Settings > System > Restart, or
+unplug it for 30 seconds. Turning it off with the remote usually only puts it to sleep, and old
+app icons may stay on the home screen until a real restart.
+
+Then check the remote, sound, Wi-Fi and HDMI. If an app you turned off still shows, select it. If
+it will not open, or offers to install, it is off: hold OK on the icon to look for a way to remove
+it. Google TV may also show it as a suggestion, which TV Unload cannot remove.
 
 Option 4 is the riskiest: a TV without a working home screen may not start properly. Its app
 must be built first; see [Run locally](docs/run-locally.md). You lose the Google TV
@@ -63,14 +69,15 @@ suggestions and search, and switch HDMI with the Input button on the remote.
 brew install --cask android-platform-tools
 cd /path/to/tv-unload
 export PYTHONPATH=src
-python3 -m tv_unload connect TV_ADDRESS   # then accept the prompt on the TV
+python3 -m tv_unload connect TV_IP_ADDRESS   # then accept the prompt on the TV
 python3 -m tv_unload scan                 # changes nothing
 python3 -m tv_unload clean                # shows what would be turned off
 python3 -m tv_unload clean --apply        # turns it off
 python3 -m tv_unload restore              # undoes it all
 ```
 
-If the TV shows a 6-digit code, first run `adb pair ADDRESS:PORT` with the port beside the code.
+If the TV shows a 6-digit code, first run `adb pair TV_IP_ADDRESS:PORT`
+with the port beside the code.
 Then connect with the port on the main Wireless debugging page.
 
 ## 4. When you finish

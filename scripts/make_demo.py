@@ -94,6 +94,12 @@ class Film:
         self.type("Number: ", choice, wait)
         self.lines.clear()
 
+    def restart_tip(self):
+        self.say(("", TEXT))
+        for line in GuideConstants.RESTART_TIP:
+            self.say((line, ON if line == GuideConstants.RESTART_TIP[0] else TEXT))
+        self.shoot(3500)
+
     def card(self, milliseconds):
         image, draw = self.base()
         middle = SIZE[0] / 2
@@ -140,7 +146,10 @@ def main():
     film.type("Go ahead? [y/N] ", "y", 1500)
     for entry in extras:
         film.say(("  off: ", OFF), (entry["package"], TEXT), pause=260)
-    film.shoot(1300)
+    film.say(("", TEXT))
+    for line in GuideConstants.RESTART_TIP:
+        film.say((line, TEXT))
+    film.shoot(1500)
 
     film.step = 3
     film.menu("3", 1500)
@@ -161,7 +170,7 @@ def main():
     film.type("Go ahead? [y/N] ", "y", 1100)
     for package in chosen:
         film.say(("  off: ", OFF), (package, TEXT), pause=350)
-    film.shoot(1000)
+    film.restart_tip()
 
     film.step = 4
     film.card(4500)

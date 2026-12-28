@@ -45,7 +45,7 @@ class Adb:
         return done.stdout.strip()
 
     def connect(self, host):
-        require_match(Patterns.HOST, host, "TV address")
+        require_match(Patterns.HOST, host, "TV IP address")
         if ":" not in host:
             host = f"{host}:{AdbConstants.DEFAULT_PORT}"
         output = self._run("connect", host)
@@ -56,7 +56,7 @@ class Adb:
 
     def pair(self, host, code):
         """Approve this computer with the code from the Wireless debugging page."""
-        require_match(Patterns.HOST, host, "TV address")
+        require_match(Patterns.HOST, host, "TV IP address")
         require_match(Patterns.PAIRING_CODE, code, "6-digit pairing code")
         output = self._run("pair", host, code)
         if "Successfully paired" not in output:
@@ -75,7 +75,7 @@ class Adb:
             raise AdbError("Several devices are connected. Choose one with --device.")
         if not ready:
             hint = " Accept the prompt on the TV." if "unauthorized" in states.values() else ""
-            raise AdbError(f"No TV is ready.{hint} Run: tv-unload connect TV_ADDRESS")
+            raise AdbError(f"No TV is ready.{hint} Run: tv-unload connect TV_IP_ADDRESS")
         self.serial = ready[0]
 
     def packages(self, disabled_only=False):

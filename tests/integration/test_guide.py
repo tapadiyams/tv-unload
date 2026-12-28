@@ -42,6 +42,14 @@ class GuideTest(unittest.TestCase):
         self.answer("y", "2", "y", "6", "y", "7")
         self.assertEqual(self.tv()["disabled"], ["com.user.off"])
 
+    def test_restart_tip_appears_only_after_a_change(self):
+        tip = "restart the TV"
+        self.assertNotIn(tip, self.answer("y", "2", "", "6", "y", "7").stdout)
+        self.assertEqual(self.answer("y", "2", "y", "7").stdout.count(tip), 1)
+        self.assertEqual(self.answer("y", "6", "y", "7").stdout.count(tip), 1)
+        self.set_tv(refuse=[ADS])
+        self.assertNotIn(tip, self.answer("y", "2", "y", "7").stdout)
+
     def test_app_is_chosen_by_number(self):
         self.answer("y", "3", "1", "y", "7")
         self.assertEqual(self.tv()["disabled"], ["com.user.off", NETFLIX])
