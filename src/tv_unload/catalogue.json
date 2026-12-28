@@ -1,0 +1,212 @@
+[
+  {
+    "category": "ads",
+    "package": "com.google.android.tvrecommendations",
+    "name": "Recommendation rows",
+    "effect": "Suggested rows stop updating."
+  },
+  {
+    "category": "ads",
+    "package": "com.google.android.leanbacklauncher.recommendations",
+    "name": "Recommendations (older sets)",
+    "effect": "Suggested rows stop updating."
+  },
+  {
+    "category": "ads",
+    "package": "com.tcl.messagebox",
+    "name": "TCL messages",
+    "effect": "Promotional pop-up messages stop."
+  },
+  {
+    "category": "ads",
+    "package": "com.tcl.tv.tclhome_passive",
+    "name": "TCL home content",
+    "effect": "TCL stops adding its content to the home screen."
+  },
+  {
+    "category": "ads",
+    "package": "com.tcl.partnercustomizer",
+    "name": "TCL partner rows",
+    "effect": "Partner promotions on the home screen stop."
+  },
+  {
+    "category": "ads",
+    "package": "com.tcl.esticker",
+    "name": "TCL shop stickers",
+    "effect": "The on-screen shop display label is gone."
+  },
+  {
+    "category": "ads",
+    "package": "com.tcl.exhibit",
+    "name": "TCL shop demo",
+    "effect": "Shop demo mode is unavailable."
+  },
+  {
+    "category": "telemetry",
+    "package": "com.google.android.feedback",
+    "name": "Google feedback reports",
+    "effect": "Error reports are not sent."
+  },
+  {
+    "category": "telemetry",
+    "package": "tv.samba.ssm",
+    "name": "Samba Interactive TV",
+    "effect": "Stops viewing recognition on sets that ship it."
+  },
+  {
+    "category": "telemetry",
+    "package": "com.tcl.logkit",
+    "name": "TCL log collector",
+    "effect": "Logs are no longer collected for TCL."
+  },
+  {
+    "category": "apps",
+    "package": "com.netflix.ninja",
+    "name": "Netflix",
+    "effect": "The app and its remote button stop working."
+  },
+  {
+    "category": "apps",
+    "package": "com.amazon.amazonvideo.livingroom",
+    "name": "Prime Video",
+    "effect": "The app and its remote button stop working."
+  },
+  {
+    "category": "apps",
+    "package": "com.disney.disneyplus",
+    "name": "Disney+",
+    "effect": "The app stops working."
+  },
+  {
+    "category": "apps",
+    "package": "com.hulu.livingroomplus",
+    "name": "Hulu",
+    "effect": "The app stops working."
+  },
+  {
+    "category": "apps",
+    "package": "com.apple.atve.androidtv.appletv",
+    "name": "Apple TV app",
+    "effect": "The app stops working."
+  },
+  {
+    "category": "apps",
+    "package": "com.spotify.tv.android",
+    "name": "Spotify",
+    "effect": "The app stops working."
+  },
+  {
+    "category": "apps",
+    "package": "com.google.android.videos",
+    "name": "Google Play Movies / Google TV app",
+    "effect": "The app stops working."
+  },
+  {
+    "category": "apps",
+    "package": "com.google.android.play.games",
+    "name": "Google Play Games",
+    "effect": "Game sign-in and saves may stop."
+  },
+  {
+    "category": "apps",
+    "package": "com.google.android.youtube.tvmusic",
+    "name": "YouTube Music",
+    "effect": "The app stops working."
+  },
+  {
+    "category": "apps",
+    "package": "com.google.android.youtube.tv",
+    "name": "YouTube",
+    "effect": "The app stops working; casting YouTube may too."
+  },
+  {
+    "category": "apps",
+    "package": "com.tcl.channelplus",
+    "name": "TCL Channel",
+    "effect": "TCL's free channels app stops working."
+  },
+  {
+    "category": "apps",
+    "package": "com.tubitv",
+    "name": "Tubi",
+    "effect": "The app stops working."
+  },
+  {
+    "category": "apps",
+    "package": "tv.pluto.android",
+    "name": "Pluto TV",
+    "effect": "The app stops working."
+  },
+  {
+    "category": "apps",
+    "package": "com.peacocktv.peacockandroid",
+    "name": "Peacock",
+    "effect": "The app stops working."
+  },
+  {
+    "category": "apps",
+    "package": "com.wbd.stream",
+    "name": "HBO Max",
+    "effect": "The app stops working."
+  },
+  {
+    "category": "apps",
+    "package": "com.cbs.ott",
+    "name": "Paramount+",
+    "effect": "The app stops working."
+  },
+  {
+    "category": "apps",
+    "package": "com.espn.score_center",
+    "name": "ESPN",
+    "effect": "The app stops working."
+  },
+  {
+    "category": "apps",
+    "package": "com.amcplus.amcandroidtv",
+    "name": "AMC+",
+    "effect": "The app stops working."
+  },
+  {
+    "category": "apps",
+    "package": "com.crunchyroll.crunchyroid",
+    "name": "Crunchyroll",
+    "effect": "The app stops working."
+  },
+  {
+    "category": "apps",
+    "package": "com.dailymotion.dailymotion",
+    "name": "Dailymotion",
+    "effect": "The app stops working."
+  },
+  {
+    "category": "apps",
+    "package": "com.google.android.youtube.tvunplugged",
+    "name": "YouTube TV",
+    "effect": "The app stops working."
+  },
+  {
+    "category": "apps",
+    "package": "com.graymatrix.did",
+    "name": "ZEE5",
+    "effect": "The app stops working."
+  },
+  {
+    "category": "stock-home",
+    "package": "com.google.android.apps.tv.launcherx",
+    "name": "Google TV home",
+    "effect": "Replaced by your launcher."
+  },
+  {
+    "category": "stock-home",
+    "package": "com.google.android.tvlauncher",
+    "name": "Android TV home",
+    "effect": "Replaced by your launcher."
+  },
+  {
+    "category": "stock-home",
+    "package": "com.google.android.leanbacklauncher",
+    "name": "Leanback home (older sets)",
+    "effect": "Replaced by your launcher."
+  }
+]

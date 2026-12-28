@@ -1,0 +1,17 @@
+# Authored by: Shubham Tapadiya
+# Created: 2026-12-28
+# Updated: 2026-12-28
+__pycache__/
+*.egg-info/
+.venv/
+build/
+dist/
+launcher/build/
+*.keystore
+*.jks
+tv-report.txt
+.env
+.env.*
+.idea/
+*.iml
+.DS_Store

@@ -1,0 +1,27 @@
+# Authored by: Shubham Tapadiya
+# Created: 2026-12-28
+# Updated: 2026-12-28
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tv-unload"
+version = "0.1.0"
+description = "Turn off ads and extras on an Android TV over Wi-Fi, and undo it any time."
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/tapadiyams/tv-unload"
+
+[project.scripts]
+tv-unload = "tv_unload.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tv_unload = ["catalogue.json"]

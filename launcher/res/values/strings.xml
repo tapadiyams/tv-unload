@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Authored by: Shubham Tapadiya | Created: 2026-12-28 | Updated: 2026-12-28 -->
+<resources>
+    <string name="app_name">TV Unload</string>
+    <string name="settings">TV settings</string>
+    <string name="colours">Change colours</string>
+    <string name="move_earlier">Move earlier</string>
+    <string name="move_later">Move later</string>
+    <string name="hide">Hide</string>
+    <string name="show_hidden">Show hidden apps</string>
+    <string name="app_info">App info</string>
+    <string name="cannot_open">This could not be opened</string>
+</resources>
